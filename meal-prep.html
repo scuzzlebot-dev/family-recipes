@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recipes">
+<meta name="theme-color" content="#b4532a">
+<title>Aaron&#x27;s Meal Prep Recipes</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#fbfaf7;--card:#ffffff;--ink:#1f1d1a;--muted:#6b665e;--line:#e6e1d8;--accent:#b4532a;--accent-bg:#f8e9e1;--flag-bg:#fdf1d8;--flag-ink:#7a4d05;--done:#a8a39a;--chip:#f1ede6}
+@media (prefers-color-scheme:dark){:root{--bg:#171513;--card:#211e1b;--ink:#f1ede6;--muted:#a8a197;--line:#35312c;--accent:#e98a5f;--accent-bg:#3a271e;--flag-bg:#3a2f17;--flag-ink:#f2cd7f;--done:#6b665e;--chip:#2b2723}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:28px;line-height:1.2;margin:0;font-weight:650}
+h2{font-size:21px;margin:0 0 10px;font-weight:650}
+h3{font-size:16px;margin:16px 0 6px;color:var(--muted);font-weight:600;text-transform:none}
+.btn{font:inherit;font-size:16px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbox{position:relative;margin:6px 0 12px}
+.search{width:100%;font:inherit;padding:12px 48px 12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:0;-webkit-appearance:none;appearance:none}
+.search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:var(--chip);color:var(--muted);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.clr[hidden]{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font:inherit;font-size:15px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.card:active{transform:scale(.99)}
+.card .t{font-size:18px;font-weight:600;line-height:1.3}
+.card .m{font-size:14px;color:var(--muted);margin-top:4px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--flag-bg);color:var(--flag-ink);margin-top:6px}
+.sec-h{font-size:15px;color:var(--muted);margin:22px 0 8px;font-weight:600}
+.back{display:inline-block;font-size:16px;margin-bottom:8px;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:15px;margin:8px 0 4px}
+.meta b{color:var(--ink);font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;align-items:start}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{padding:7px 0;border-bottom:1px solid var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.ing input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--accent)}
+ul.ing li.done span{color:var(--done);text-decoration:line-through}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 10px 10px 48px;border-radius:10px;cursor:pointer;margin-bottom:4px}
+ol.steps li::before{content:counter(s);position:absolute;left:8px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+ol.steps li.cur{background:var(--accent-bg)}
+ol.steps li.cur::before{background:var(--accent);color:#fff}
+ol.steps li.past{color:var(--done)}
+.flag{background:var(--flag-bg);color:var(--flag-ink);border-radius:5px;padding:0 5px;font-size:.92em}
+.extra{margin-top:22px}
+.extra ul{margin:0;padding-left:20px}
+.extra li{margin-bottom:6px}
+.src{font-size:15px;color:var(--muted);margin-top:18px;word-break:break-word}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.empty{color:var(--muted);padding:20px 0}
+footer{color:var(--muted);font-size:13px;margin-top:40px}
+@media print{.tools,.back,.btn{display:none}body{background:#fff;color:#000}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<a class="back" href="./">&larr; Williston Family Recipes</a>
+<header class="top"><h1>Aaron&#x27;s Meal Prep Recipes</h1>
+<button class="btn" type="button" data-share-title="Aaron&#x27;s Meal Prep Recipes" data-share-url="meal-prep.html">Share all recipes</button></header>
+<div class="sbox"><input class="search" id="q" type="search" placeholder="Search recipes or ingredients" autocomplete="off" enterkeyhint="search"><button class="clr" id="clr" type="button" aria-label="Clear search" hidden>&times;</button></div>
+<div class="chips" id="chips"><button class="chip on" data-c="">All 2</button><button class="chip" data-c="Main">Main</button></div>
+<section data-sec="Main"><div class="sec-h">Main</div><div class="grid"><a class="card" href="bbq-chicken-loaded-potatoes.html" data-c="Main" data-s="bbq chicken loaded potatoes main american chicken potatoes meal-prep high-protein oven air-fryer 22.5 ml (1½ tbsp) olive oil 900 g (about 2 lb) chicken breast, diced 8 g (about 1 tbsp) onion powder 8 g (about 1 tbsp) smoked paprika 2 g (about 2 tsp) dried oregano 2 g (about 2 tsp) dried thyme 6 garlic cloves, grated 125 g (about ½ cup) bbq sauce salt and pepper 22.5 ml (1½ tbsp) olive oil 900 g (about 2 lb) all-rounder potatoes (yukon gold is the closest us match), diced 8 g (about 1 tbsp) onion powder 8 g (about 2½ tsp) garlic powder 8 g (about 1 tbsp) smoked paprika 2 g (about 2 tsp) dried oregano 2 g (about 2 tsp) dried thyme salt and pepper 150 g (about 1½ cups) mozzarella, grated flat-leaf parsley, chopped"><div class="t">BBQ Chicken Loaded Potatoes</div><div class="m">40 min · Chef Jack Ovens</div><div><span class="badge">Not tried yet</span></div></a><a class="card" href="high-protein-chicken-alfredo.html" data-c="Main" data-s="high protein meal prep chicken alfredo main italian-american chicken pasta meal-prep high-protein freezer-friendly 1 kg (2.2 lb) chicken breast or tenders, cut into ½–1 in cubes italian seasoning, to taste salt and pepper, to taste about 1 tsp minced garlic (jar) a small squeeze of lemon juice olive oil spray, for the pan ½ medium onion, minced 150 g mushrooms, chopped (optional) 300 g low-fat cottage cheese 200 g plain nonfat greek yogurt 50 g parmesan, grated (pre-shredded is fine) about 100 ml milk 150 ml chicken broth 1 lb (16 oz) box barilla fettuccine chopped parsley, optional"><div class="t">High Protein Meal Prep Chicken Alfredo</div><div class="m">about 30 min · Noel Deyzel</div><div><span class="badge">Not tried yet</span></div></a></div></section>
+<div class="empty" id="empty" hidden>No recipes match.</div>
+<script>
+(function(){
+var q=document.getElementById('q'),clr=document.getElementById('clr'),cat='';
+function apply(){var t=q.value.trim().toLowerCase(),any=false;clr.hidden=!q.value;
+ document.querySelectorAll('section[data-sec]').forEach(function(sec){var vis=0;
+  sec.querySelectorAll('.card').forEach(function(c){var ok=(!cat||c.dataset.c===cat)&&(!t||t.split(/\s+/).every(function(w){return c.dataset.s.indexOf(w)>-1}));c.style.display=ok?'':'none';if(ok)vis++});
+  sec.style.display=vis?'':'none';if(vis)any=true});
+ document.getElementById('empty').hidden=any}
+function clearSearch(){q.value='';apply();q.focus()}
+q.addEventListener('input',apply);
+q.addEventListener('keydown',function(e){if(e.key==='Escape')clearSearch()});
+clr.addEventListener('click',clearSearch);
+window.addEventListener('pageshow',apply);
+document.querySelectorAll('#chips .chip').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.c;document.querySelectorAll('#chips .chip').forEach(function(x){x.classList.toggle('on',x===b)});apply()})});
+apply();
+})();
+</script>
+
+<footer>Williston Family Recipes · Family use only</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1800)}
+function copyLink(url){if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast('Link copied')},function(){prompt('Copy this link',url)})}else{prompt('Copy this link',url)}}
+function shareThis(title,url){url=url||(location.origin+location.pathname);if(navigator.share){navigator.share({title:title,url:url}).catch(function(e){if(!e||e.name!=='AbortError')copyLink(url)})}else{copyLink(url)}}
+document.querySelectorAll('[data-share-title]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-share-url');shareThis(b.getAttribute('data-share-title'),u?new URL(u,location.href).href:null)})});
+</script>
+</body>
+</html>
