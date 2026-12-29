@@ -61,7 +61,7 @@ ol.steps li.past{color:var(--done)}
 .flag{background:var(--flag-bg);color:var(--flag-ink);border-radius:5px;padding:0 5px;font-size:.92em}
 .extra{margin-top:22px}
 .extra ul{margin:0;padding-left:20px}
-.extra li{margin-bottom:6px}
+.extra li{margin-bottom:6px;overflow-wrap:anywhere}
 .src{font-size:15px;color:var(--muted);margin-top:18px;word-break:break-word}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
@@ -69,6 +69,7 @@ ol.steps li.past{color:var(--done)}
 footer{color:var(--muted);font-size:13px;margin-top:40px}
 @media print{.tools,.back,.btn{display:none}body{background:#fff;color:#000}}
 </style>
+<script src="season.js"></script>
 
 </head>
 <body>
